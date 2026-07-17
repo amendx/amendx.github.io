@@ -1,0 +1,430 @@
+/* ==========================================================================
+   Theme override — terminal / monospace dev aesthetic, light + dark.
+   Loaded after styles.css / badges.css to restyle the Start Bootstrap
+   "Resume" template without touching its structural rules.
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  --bg: #e4e4e4;
+  --bg-raised: #ececec;
+  --fg: #141414;
+  --muted: #6b6b6b;
+  --border: #c9c9c9;
+  --border-strong: #141414;
+  --accent: #141414;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d0d0d;
+  --bg-raised: #131313;
+  --fg: #e9e9e9;
+  --muted: #8a8a8a;
+  --border: #2a2a2a;
+  --border-strong: #e9e9e9;
+  --accent: #e9e9e9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0d0d0d;
+    --bg-raised: #131313;
+    --fg: #e9e9e9;
+    --muted: #8a8a8a;
+    --border: #2a2a2a;
+    --border-strong: #e9e9e9;
+    --accent: #e9e9e9;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  background-color: var(--bg) !important;
+  color: var(--fg);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.container-fluid {
+  background-color: var(--bg) !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--fg);
+}
+
+h1, .h1 { font-size: 2.25rem; font-weight: 700; }
+h2, .h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+h3, .h3 { font-size: 1.05rem; }
+h5, .h5 { font-size: 0.85rem; font-weight: 500; }
+h6, .h6 { font-size: 0.75rem; text-transform: lowercase; letter-spacing: 0.02em; }
+
+.text-primary { color: var(--fg) !important; }
+.text-muted { color: var(--muted) !important; }
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+a:hover { color: var(--fg); opacity: 0.65; }
+
+hr {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Navigation — flat, minimal, monospace                                  */
+/* ---------------------------------------------------------------------- */
+
+#sideNav {
+  background-color: var(--bg) !important;
+  border-bottom: 1px solid var(--border);
+  min-height: 56px;
+  padding: 0.5rem 1.5rem;
+}
+
+#sideNav .navbar-brand {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--fg);
+  padding: 0;
+  margin: 0;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 0.75rem;
+}
+.theme-toggle:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+#sideNav .navbar-nav .nav-item .nav-link {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  transition: color 0.15s ease;
+}
+#sideNav .navbar-nav .nav-item .nav-link::before {
+  content: "//";
+  opacity: 0.5;
+}
+#sideNav .navbar-nav .nav-item .nav-link:hover,
+#sideNav .navbar-nav .nav-item .nav-link.active {
+  color: var(--fg);
+}
+
+#sideNav .navbar-toggler {
+  color: var(--fg);
+  border-color: var(--border);
+}
+#sideNav .navbar-toggler:focus {
+  outline-color: var(--border-strong);
+}
+#sideNav .navbar-toggler-icon {
+  filter: none;
+}
+:root[data-theme="dark"] #sideNav .navbar-toggler-icon {
+  filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #sideNav .navbar-toggler-icon {
+    filter: invert(1);
+  }
+}
+
+@media (min-width: 992px) {
+  #sideNav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    text-align: left;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+  }
+  #sideNav .navbar-collapse {
+    display: flex !important;
+    flex-grow: 1;
+    align-items: center;
+    width: auto;
+    margin: 0;
+  }
+  #sideNav .navbar-collapse .navbar-nav {
+    flex-direction: row;
+    width: auto;
+    margin-left: 1rem;
+  }
+  #sideNav .navbar-collapse .navbar-nav .nav-item {
+    display: inline-block;
+  }
+}
+
+body {
+  padding-top: 3.75rem;
+}
+@media (min-width: 992px) {
+  body {
+    padding-top: 3.75rem;
+    padding-left: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Hero — info bar + bracket name                                         */
+/* ---------------------------------------------------------------------- */
+
+.info-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  background-color: var(--bg-raised);
+}
+.info-bar-item {
+  padding: 0.85rem 1rem;
+  border-right: 1px solid var(--border);
+  min-width: 0;
+}
+.info-bar-item:last-child {
+  border-right: none;
+}
+.info-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.info-value {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+a.info-value {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+}
+
+.hero-block {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.hero-avatar {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  filter: grayscale(0.15);
+}
+.hero-name {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+@media (max-width: 767.98px) {
+  .info-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .info-bar-item:nth-child(2) {
+    border-right: none;
+  }
+  .info-bar-item:nth-child(1),
+  .info-bar-item:nth-child(2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-name { font-size: 1.5rem; }
+  .hero-avatar { width: 3.75rem; height: 3.75rem; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Sections & cards                                                       */
+/* ---------------------------------------------------------------------- */
+
+section.resume-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: transparent;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.card.border-dashed {
+  background-color: var(--bg-raised) !important;
+  border: 1px dashed var(--border-strong) !important;
+}
+
+.subheading {
+  text-transform: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.subheading a {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Experience / education — job tag                                       */
+/* ---------------------------------------------------------------------- */
+
+.job-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 0.5rem 0.85rem;
+  margin-bottom: 0.25rem;
+}
+.job-tag h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.job-tag h5 {
+  margin: 0;
+  color: var(--muted);
+}
+.job-tag h5::before {
+  content: "//";
+  opacity: 0.6;
+  margin-right: 0.15rem;
+}
+
+.d-flex.justify-content-between {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.d-flex.justify-content-between .text-primary.fw-bold {
+  font-size: 0.8rem;
+  color: var(--muted) !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Badges — monochrome outline                                            */
+/* ---------------------------------------------------------------------- */
+
+.badges .badge,
+.badge[class*="badge-"] {
+  background: transparent !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-weight: 400;
+  font-family: inherit;
+  font-size: 0.7rem;
+  padding: 0.3em 0.65em;
+}
+
+.text-success,
+.text-info {
+  color: var(--fg) !important;
+}
+
+.social-icons .social-icon {
+  background-color: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+.social-icons .social-icon:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Projects grid                                                          */
+/* ---------------------------------------------------------------------- */
+
+.projects-grid .card {
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 0.25rem;
+  transition: border-color 0.15s ease;
+}
+.projects-grid .card:hover {
+  border-color: var(--border-strong) !important;
+}
+.projects-grid .card a.text-primary {
+  color: var(--fg) !important;
+  text-decoration: underline;
+}
+.projects-grid .card .fa-book,
+.projects-grid .card .fa-mobile,
+.projects-grid .card .fa-lock,
+.projects-grid .card .fa-star,
+.projects-grid .card .fa-brain,
+.projects-grid .card .fa-bolt,
+.projects-grid .card .fa-globe,
+.projects-grid .card .fa-hammer {
+  color: var(--fg) !important;
+}
+.projects-grid .card span[style*="background:"] {
+  background-color: var(--fg) !important;
+}
+
+.card.border-dashed {
+  border: 1px dashed var(--border-strong) !important;
+}
+
+.highlight {
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-strong);
+}
