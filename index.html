@@ -149,7 +149,7 @@
                             </div>
                             <div>
                                 <h6 class="text-muted">backend &amp; infra</h6>
-                                <p>Node.js, REST, PostgreSQL, Prisma, Supabase (Auth, RLS, Edge Functions),
+                                <p>Node.js, REST, PostgreSQL, Prisma, Supabase,
                                     Firebase, AWS S3, Vercel, GitHub Actions, Sentry</p>
                             </div>
                             <div>
@@ -191,13 +191,11 @@
                                         Replaced spreadsheet and email workflows with role-based web apps used daily
                                         by clinic managers, physicians, partner clinics and patients</li>
                                     <li><span class="fa-li"><i class="fas fa-check-circle text-success"></i></span>
-                                        Shipped legally valid <strong>ICP-Brasil digital signatures</strong> (PAdES)
-                                        on medical reports, with tokens kept server-side and a public QR code
-                                        validation page</li>
+                                        Delivered features such as <strong>digitally signed medical reports</strong>,
+                                        payment tracking and role-based access for each type of user</li>
                                     <li><span class="fa-li"><i class="fas fa-check-circle text-success"></i></span>
-                                        Own the full stack: PostgreSQL data modeling with row-level security,
-                                        serverless APIs, CI/CD, error and uptime monitoring, and encrypted backups
-                                        verified by automatic restore</li>
+                                        Own the full stack, from data modeling and APIs to deploys, monitoring and
+                                        backups</li>
                                 </ul>
                             </div>
                             <div class="badges">
@@ -207,12 +205,8 @@
                                 <span class="badge badge-vercel me-1">Next.js</span>
                                 <span class="badge badge-react me-1">React Native</span>
                                 <span class="badge badge-postgres me-1">PostgreSQL</span>
-                                <span class="badge badge-postgres me-1">Prisma</span>
-                                <span class="badge badge-postgres me-1">Supabase</span>
                                 <span class="badge badge-firebase me-1">Firebase</span>
-                                <span class="badge badge-aws me-1">AWS S3</span>
                                 <span class="badge badge-tailwind me-1">Tailwind CSS</span>
-                                <span class="badge badge-cicd me-1">GitHub Actions</span>
                                 <span class="badge badge-vercel me-1">Vercel</span>
                                 <span class="badge badge-github me-1">Sentry</span>
                             </div>
@@ -446,8 +440,8 @@
             <div class="resume-section-content">
                 <h2 class="mb-3">//axis_labs · selected work</h2>
                 <p class="text-muted mb-5">Products I designed, built and operate at Axis Labs, my software studio.
-                    Each one replaced a manual workflow (spreadsheets, forms, email) with software that real teams use
-                    every day. I'm the only engineer on all of them.</p>
+                    Each one replaced a manual workflow with software that real teams use every day. Client products
+                    are private, so I only describe them at a high level.</p>
 
                 <!-- NeuroConecta -->
                 <article class="case-study">
@@ -456,51 +450,19 @@
                             <h3 class="case-title">NeuroConecta</h3>
                             <p class="case-sub">EEG reporting &amp; clinic operations platform</p>
                         </div>
-                        <div class="case-links">
-                            <a href="https://app.neuroconecta.online/" target="_blank" rel="noopener"><i
-                                    class="fas fa-globe"></i> live</a>
-                            <span><i class="fas fa-lock"></i> private repo</span>
-                        </div>
+                        <div class="case-links"><span><i class="fas fa-lock"></i> private · in production</span></div>
                     </header>
-                    <div class="case-metrics">
-                        <span><strong>4</strong> role-based portals</span>
-                        <span><strong>18</strong> edge functions</span>
-                        <span><strong>160+</strong> db migrations</span>
-                        <span><strong>~50k</strong> lines of TS/SQL</span>
-                    </div>
-                    <p><strong>Problem.</strong> A neurophysiology clinic ran EEG exams, physician reports, partner
-                        clinic billing and payouts on spreadsheets, with no single place to see where each exam
-                        and payment stood.</p>
-                    <p><strong>What I built.</strong></p>
+                    <p>A web platform for a neurophysiology clinic that brings EEG exams, medical reports and
+                        partner clinic billing into one place, replacing a spreadsheet-based workflow.</p>
                     <ul class="case-list">
-                        <li>Multi-tenant platform with separate portals for the clinic manager, reporting physicians,
-                            partner clinics and patients, all on one codebase with <strong>row-level security</strong>
-                            in PostgreSQL</li>
-                        <li>Report queue and rich-text report editor (TipTap) that generates the final PDF, with
-                            reusable templates and form builders</li>
-                        <li><strong>Digital signatures with ICP-Brasil certificates</strong> (PAdES, embedded in the
-                            PDF via OAuth + PKCE with the certificate provider). Access tokens never leave the backend;
-                            the browser only sends the document hash. Signed reports validate on the government's
-                            official validator, plus a public QR code page</li>
-                        <li>File storage on <strong>AWS S3</strong> with presigned URLs, migrated from an early
-                            no-backend MVP that wrote to Excel on OneDrive through Microsoft Graph</li>
-                        <li>Financial module: pricing per clinic, receivables, staff payouts and Excel exports</li>
-                        <li>Audit log per user and per exam, session monitoring, satisfaction surveys, and a
-                            documented design system</li>
-                        <li>Sentry for errors and uptime, scheduled encrypted backups from Supabase to Neon with
-                            GitHub Actions</li>
+                        <li>Separate areas for the clinic team, reporting physicians, partner clinics and patients</li>
+                        <li>Report writing with digital signature and online validation</li>
+                        <li>Financial overview and reports for the clinic</li>
                     </ul>
                     <div class="badges mt-3">
-                        <span class="badge badge-react me-1">React 18</span>
+                        <span class="badge badge-react me-1">React</span>
                         <span class="badge badge-typescript me-1">TypeScript</span>
-                        <span class="badge badge-vite me-1">Vite</span>
-                        <span class="badge badge-react me-1">TanStack Query</span>
-                        <span class="badge badge-postgres me-1">Supabase</span>
-                        <span class="badge badge-postgres me-1">PostgreSQL + RLS</span>
-                        <span class="badge badge-node me-1">Deno Edge Functions</span>
-                        <span class="badge badge-aws me-1">AWS S3</span>
-                        <span class="badge badge-github me-1">Sentry</span>
-                        <span class="badge badge-vercel me-1">Vercel</span>
+                        <span class="badge badge-postgres me-1">PostgreSQL</span>
                     </div>
                 </article>
 
@@ -509,48 +471,21 @@
                     <header class="case-head">
                         <div>
                             <h3 class="case-title">Eletroneuro</h3>
-                            <p class="case-sub">Surgery receivables, reconciliation &amp; invoicing</p>
+                            <p class="case-sub">Receivables management for medical procedures</p>
                         </div>
-                        <div class="case-links">
-                            <a href="https://eletroneuro-v1.vercel.app/" target="_blank" rel="noopener"><i
-                                    class="fas fa-globe"></i> live</a>
-                            <span><i class="fas fa-lock"></i> private repo</span>
-                        </div>
+                        <div class="case-links"><span><i class="fas fa-lock"></i> private · in production</span></div>
                     </header>
-                    <div class="case-metrics">
-                        <span><strong>30</strong> test suites</span>
-                        <span><strong>2</strong> ingestion pipelines</span>
-                        <span><strong>2x/day</strong> verified backups</span>
-                    </div>
-                    <p><strong>Problem.</strong> A group of surgeons tracked payments for electroneuromyography
-                        procedures in Google Forms and Sheets, with many payers, different payment deadlines and
-                        e-invoice rules that were hard to follow by hand.</p>
-                    <p><strong>What I built.</strong></p>
+                    <p>An internal system for a group of physicians to track payments for procedures, replacing
+                        forms and spreadsheets.</p>
                     <ul class="case-list">
-                        <li>Full-stack <strong>Next.js (App Router)</strong> app with a "what to do today" home that
-                            ranks collection actions by urgency (overdue, next 7 days, ready to act)</li>
-                        <li>Due date engine for two billing flows: direct to the health insurer, and a 3-step flow
-                            through the hospital</li>
-                        <li><strong>Many-to-many payment reconciliation</strong> (consolidated and partial payments)
-                            with an automatic matcher and manual confirmation</li>
-                        <li>E-invoice (NF-e) control with a guard that blocks issuing an invoice before the payment
-                            rule allows it</li>
-                        <li>Two ingestion paths, a CSV/TSV importer for the legacy sheet and a Google Forms webhook,
-                            both with deduplication and logs</li>
-                        <li>Roles (the manager sees everything, each doctor sees only their own cases), monthly
-                            reports with CSV/PDF export</li>
-                        <li>Encrypted <code>pg_dump</code> backups twice a day in CI, restored into a throwaway
-                            Postgres and checked table by table before being kept</li>
+                        <li>Daily view of what needs follow-up, by urgency</li>
+                        <li>Payment tracking, invoices and monthly reports per payer and per physician</li>
+                        <li>Import of the historical spreadsheet data</li>
                     </ul>
                     <div class="badges mt-3">
-                        <span class="badge badge-vercel me-1">Next.js 16</span>
-                        <span class="badge badge-react me-1">React 19</span>
+                        <span class="badge badge-vercel me-1">Next.js</span>
                         <span class="badge badge-typescript me-1">TypeScript</span>
-                        <span class="badge badge-postgres me-1">Prisma</span>
-                        <span class="badge badge-postgres me-1">PostgreSQL (Neon)</span>
-                        <span class="badge badge-typescript me-1">Zod</span>
-                        <span class="badge badge-tailwind me-1">Tailwind 4</span>
-                        <span class="badge badge-cicd me-1">GitHub Actions</span>
+                        <span class="badge badge-postgres me-1">PostgreSQL</span>
                     </div>
                 </article>
 
